@@ -3,6 +3,8 @@
   import type { DisplayModel } from "./api";
   import { arcPath, polar, GAUGE_START, GAUGE_END } from "./geometry";
   import Icon from "./Icon.svelte";
+  import { Tween } from "svelte/motion";
+  import { cubicOut } from "svelte/easing";
 
   let {
     display,
@@ -11,6 +13,10 @@
   }: { display: DisplayModel | null; size?: number; placeholder?: string } = $props();
 
   const compact = $derived(size < 90);
+  // Animate the value, not the SVG path: interpolating path data breaks when the
+  // arc crosses 180° (large-arc flag flips) and makes the gauge bulge outwards.
+  const fraction = Tween.of(() => display?.fraction ?? 0, { duration: 120, easing: cubicOut });
+  const sweepTo = $derived(GAUGE_START + (GAUGE_END - GAUGE_START) * Math.min(1, Math.max(0, fraction.current)));
   const C = 50; // viewBox centre
   const R = 42; // gauge radius
 
@@ -25,9 +31,7 @@
     }));
   });
 
-  const marker = $derived(
-    display ? polar(C, C, R, GAUGE_START + (GAUGE_END - GAUGE_START) * display.fraction) : [C, C],
-  );
+  const marker = $derived(polar(C, C, R, sweepTo));
   const toggleOn = $derived(display?.style.type === "toggle" && display.style.on);
 </script>
 
@@ -42,11 +46,8 @@
     {#if display}
       {#if display.style.type === "arc"}
         <path class="track" d={arcPath(C, C, R, GAUGE_START, GAUGE_END)} />
-        {#if display.fraction > 0.001}
-          <path
-            class="fill"
-            d={arcPath(C, C, R, GAUGE_START, GAUGE_START + (GAUGE_END - GAUGE_START) * display.fraction)}
-          />
+        {#if sweepTo > GAUGE_START + 0.002}
+          <path class="fill" d={arcPath(C, C, R, GAUGE_START, sweepTo)} />
         {/if}
         <circle class="marker" cx={marker[0]} cy={marker[1]} r={compact ? 4 : 3} />
       {:else if display.style.type === "segments"}
@@ -106,13 +107,9 @@
     stroke: var(--accent);
     stroke-width: 5;
     filter: drop-shadow(0 0 2px color-mix(in srgb, var(--accent) 60%, transparent));
-    transition: d 120ms ease-out;
   }
   .marker {
     fill: #fff;
-    transition:
-      cx 120ms ease-out,
-      cy 120ms ease-out;
   }
   .compact .track,
   .compact .fill {
