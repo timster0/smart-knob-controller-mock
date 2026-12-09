@@ -23,13 +23,6 @@
   let renaming = $state<number | null>(null);
   let draft = $state("");
 
-  const kindLabel: Record<ProfileKind, string> = {
-    volume: "Volume",
-    brightness: "Brightness",
-    lightSwitch: "Switch",
-    fanMode: "Mode select",
-  };
-
   async function run(p: Promise<unknown>) {
     try {
       await p;
@@ -123,10 +116,6 @@
             {:else}
               <span class="name" title={p.name}>{p.name}</span>
             {/if}
-            <span class="kind">
-              <Icon name={p.display.icon} size={12} />
-              {kindLabel[p.kind]} · {p.display.valueText}{p.display.unit}
-            </span>
           </div>
           <KnobDisplay display={p.display} size={46} />
         </div>
@@ -203,7 +192,7 @@
   ul {
     list-style: none;
     margin: 0;
-    padding: 0 8px 12px;
+    padding: 0 0 12px;
     overflow-y: auto;
     flex: 1;
   }
@@ -215,8 +204,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 10px;
-    border-radius: 10px;
+    padding: 12px 18px;
     cursor: pointer;
     outline: none;
     transition: background 120ms;
@@ -226,8 +214,7 @@
     background: #1f232a;
   }
   li.active .row {
-    background: color-mix(in srgb, var(--accent) 9%, #1b1f26);
-    box-shadow: inset 3px 0 0 var(--accent);
+    background: #2c3038;
   }
   ul.disabled .row {
     cursor: not-allowed;
@@ -248,8 +235,8 @@
     letter-spacing: 0.06em;
     padding: 1px 7px;
     border-radius: 99px;
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    color: #22c55e;
+    border: 1px solid color-mix(in srgb, #22c55e 60%, transparent);
   }
   .name {
     font-weight: 500;
@@ -266,13 +253,6 @@
     border-radius: 5px;
     padding: 1px 5px;
     width: 100%;
-  }
-  .kind {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11.5px;
-    color: var(--muted);
   }
   .actions {
     position: absolute;
