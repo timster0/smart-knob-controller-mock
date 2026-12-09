@@ -30,4 +30,4 @@ Use Tauri with Svelte for the application. If you find user data that should be 
 
 ## Tools
 
-You may write code and typecheck the code for errors. You may write tests and mock functionality if need be. If you require more cargo dependencies, you may download them. If you require any other external tools, as to e.g. visualize a website or so, ask me first. You may run NPM commands and you may prompt feedback to design e.g. and then implement them. If you have questions regarding tools, ask them, otherwise continue building.
+You may write, refactor, build, commit and typecheck code for errors. You may write tests and mock functionality if need be. If you require more cargo dependencies, you may download them. If you require any other external tools, as to e.g. visualize a website or so, ask me first. You may run NPM commands and you may prompt feedback to design e.g. and then implement them. If you have questions regarding tools or need more capabilities, ask them, otherwise continue building.
