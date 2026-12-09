@@ -71,7 +71,7 @@
         {/if}
       </section>
 
-      <Simulator state={snap} onerror={showError} />
+      <Simulator {snap} onerror={showError} />
     </main>
   </div>
 {/if}

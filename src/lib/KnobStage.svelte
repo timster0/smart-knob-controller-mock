@@ -33,7 +33,7 @@
   const indicator = $derived(polar(C, C, INNER + 8, knob.current));
 
   let el: SVGSVGElement;
-  let dragAngle: number | null = null;
+  let dragAngle = $state<number | null>(null);
 
   function angleOf(e: PointerEvent) {
     const r = el.getBoundingClientRect();
@@ -89,6 +89,7 @@
     role="slider"
     tabindex={interactive ? 0 : -1}
     aria-label="Smart Knob (scroll, drag or use arrow keys to turn)"
+    aria-valuenow={Math.round((knob.current * 180) / Math.PI)}
     aria-valuetext={profile?.display.valueText ?? "free spinning"}
     onwheel={onWheel}
     onpointerdown={onPointerDown}

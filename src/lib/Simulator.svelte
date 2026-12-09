@@ -4,7 +4,7 @@
   import { api } from "./api";
   import Icon from "./Icon.svelte";
 
-  let { state, onerror }: { state: Snapshot; onerror: (msg: string) => void } = $props();
+  let { snap, onerror }: { snap: Snapshot; onerror: (msg: string) => void } = $props();
   let open = $state(true);
 
   const deg = (r: number) => `${((r * 180) / Math.PI).toFixed(1)}°`;
@@ -20,7 +20,7 @@
 
 <section class="sim" class:open>
   <button class="head" onclick={() => (open = !open)} aria-expanded={open}>
-    <span class="dot" class:on={state.connected}></span>
+    <span class="dot" class:on={snap.connected}></span>
     Simulator
     <span class="chev"><Icon name="chevron" size={14} /></span>
   </button>
@@ -29,7 +29,7 @@
       <label class="switch" title="Plug the simulated knob in or out">
         <input
           type="checkbox"
-          checked={state.mock.pluggedIn}
+          checked={snap.mock.pluggedIn}
           onchange={(e) => api.mockSetPluggedIn(e.currentTarget.checked)}
         />
         <span class="track"></span>
@@ -38,23 +38,23 @@
 
       <div class="group" title="Change the value on the PC side, e.g. via keyboard media keys. The motor follows.">
         <span>PC changes value</span>
-        <button class="icon-btn small" disabled={state.activeProfileId === null} onclick={() => external(-1)}>
+        <button class="icon-btn small" disabled={snap.activeProfileId === null} onclick={() => external(-1)}>
           <Icon name="minus" size={13} />
         </button>
-        <button class="icon-btn small" disabled={state.activeProfileId === null} onclick={() => external(1)}>
+        <button class="icon-btn small" disabled={snap.activeProfileId === null} onclick={() => external(1)}>
           <Icon name="plus" size={13} />
         </button>
       </div>
 
       <dl>
         <dt>pos</dt>
-        <dd>{deg(state.knob.current)}</dd>
+        <dd>{deg(snap.knob.current)}</dd>
         <dt>target</dt>
-        <dd>{deg(state.knob.target)}</dd>
+        <dd>{deg(snap.knob.target)}</dd>
         <dt>detents</dt>
-        <dd>{state.knob.lockPoints.length || "free"}</dd>
+        <dd>{snap.knob.lockPoints.length || "free"}</dd>
         <dt>updates</dt>
-        <dd>{state.mock.profileUpdates}</dd>
+        <dd>{snap.mock.profileUpdates}</dd>
       </dl>
     </div>
   {/if}
